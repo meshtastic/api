@@ -1472,6 +1472,18 @@ export const deviceHardwareList: DeviceHardware[] = [
     requiresDfu: true,
   },
   {
+    hwModel: 152,
+    hwModelSlug: "HELTEC_MESH_POCKET_V2",
+    platformioTarget: "heltec-mesh-pocket-v2",
+    architecture: "nrf52840",
+    activelySupported: false,
+    supportLevel: 1,
+    displayName: "Heltec MeshPocket V2",
+    tags: ["Heltec"],
+    images: ["heltec-mesh-pocket-v2.svg"],
+    requiresDfu: true,
+  },
+  {
     hwModel: 153,
     hwModelSlug: "MESHNOLOGY_W15",
     platformioTarget: "meshnology_w15",
