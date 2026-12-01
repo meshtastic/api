@@ -1656,6 +1656,14 @@
       "Targets": [
         "station-g3"
       ]
+    },
+    {
+      "ShortCode": "heltec-mesh-pocket-v2",
+      "Description": "Heltec MeshPocket V2",
+      "Type": "Vendor",
+      "Targets": [
+        "heltec-mesh-pocket-v2"
+      ]
     }
   ],
   "Marketplaces": {
