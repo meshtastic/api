@@ -1495,4 +1495,15 @@ export const deviceHardwareList: DeviceHardware[] = [
     requiresDfu: true,
     partitionScheme: "8MB",
   },
+  {
+    hwModel: 135,
+    hwModelSlug: "T_IMPULSE_PLUS",
+    platformioTarget: "t-impulse-plus",
+    architecture: "nrf52840",
+    activelySupported: false,
+    supportLevel: 1,
+    displayName: "LilyGo T-Impulse Plus",
+    tags: ["LilyGo"],
+    requiresDfu: true,
+  },
 ];
