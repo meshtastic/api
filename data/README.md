@@ -12,7 +12,7 @@ re-serializes (`tools/canonical.ts`). Never `cp` a file into the published outpu
 |---|---|---|
 | `deviceLinks.json` | `/resource/deviceLinks` | `sync-device-links.yml`, hourly from msh.to |
 | `eventFirmware.json` | `/resource/eventFirmware` | by hand |
-| `bootloaderOtaQuirks.json` | `/resource/bootloaderOtaQuirks` | by hand |
+| `bootloaderOtaQuirks.json` | `/resource/bootloaderOtaQuirks` | `devices` by hand; `softDeviceVariants` derived from `src/lib/resource.ts` |
 | `maintenanceUf2.json` | `/resource/maintenanceUf2` | `sync-maintenance-uf2.yml`, by dispatch, via PR |
 | `mqttRoots.json` | `/resource/mqttRoots` | by hand |
 | `mqtt.snapshot.json` | *(none — frozen capture)* | captured once, 2026-09-01 |
@@ -36,8 +36,12 @@ Two fields with opposite failure semantics, and the difference matters:
   reach this endpoint should still let the update attempt proceed.
 - **`softDeviceVariants`** gates a *destructive* flash — the wrong SoftDevice leaves a corrupted
   radio recoverable only over SWD/serial DFU. **Must fail closed**: an unresolved or absent entry
-  is a deliberate refusal, not a gap to paper over with a best guess. `tools/validate.ts` fails the
-  build if this list is ever empty.
+  is a deliberate refusal, not a gap to paper over with a best guess. It is not in this file: it is
+  derived from each nrf52840 catalog row's `softDevice` in `src/lib/resource.ts`, so
+  `/resource/deviceHardware` and this endpoint cannot disagree. `tools/validate.ts` fails the build
+  if an nrf52840 row has no `softDevice` (`null` refuses erase deliberately), if any other
+  architecture has one, or if an `otafixBleDfuByTarget` entry names a different SoftDevice than its
+  catalog row.
 
 ## `maintenanceUf2.json`
 
