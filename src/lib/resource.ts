@@ -1363,7 +1363,7 @@ export const deviceHardwareList: DeviceHardware[] = [
     hwModelSlug: "SEEED_WIO_TRACKER_L1_PRO_1W",
     platformioTarget: "seeed_wio_tracker_L1_Pro_1W",
     architecture: "nrf52840",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "Seeed Wio Tracker L1 Pro 1W",
     tags: ["Seeed"],
