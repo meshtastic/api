@@ -12,6 +12,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { getBootloaderOtaQuirks } from "../src/lib/bootloaderOtaQuirks.js";
 import { resolveDeviceLinks } from "../src/lib/deviceLinks.js";
 import { deviceHardwareList } from "../src/lib/resource.js";
 import { canonical, etagOf } from "./canonical.js";
@@ -43,7 +44,7 @@ const documents = {
     resolveDeviceLinks(commitTimeOf("data/deviceLinks.json")),
   ),
   EVENT_FIRMWARE: canonical(readJson("data/eventFirmware.json")),
-  BOOTLOADER_OTA_QUIRKS: canonical(readJson("data/bootloaderOtaQuirks.json")),
+  BOOTLOADER_OTA_QUIRKS: canonical(getBootloaderOtaQuirks()),
   MAINTENANCE_UF2: canonical(readJson("data/maintenanceUf2.json")),
   MQTT_ROOTS: canonical(readJson("data/mqttRoots.json")),
   UPDATER_MANIFEST: canonical(readJson("data/updater.manifest.json")),

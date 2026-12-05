@@ -8,6 +8,7 @@
  * consequence is a bricked radio recoverable only over SWD.
  */
 import { existsSync, readFileSync } from "node:fs";
+import { softDeviceVariantsOf } from "../src/lib/bootloaderOtaQuirks.js";
 import { deviceHardwareList } from "../src/lib/resource.js";
 import { sha256 } from "./canonical.js";
 import { collectEraseImages } from "./eraseImages.js";
@@ -81,45 +82,31 @@ for (const r of links.Routes ?? []) {
 /* ------------------------------------------- bootloaderOtaQuirks (fails closed) */
 
 const quirks = readJson("data/bootloaderOtaQuirks.json");
-if (
-  !Array.isArray(quirks.softDeviceVariants) ||
-  quirks.softDeviceVariants.length === 0
-) {
+if ("softDeviceVariants" in quirks) {
   fail(
-    "bootloaderOtaQuirks.softDeviceVariants is empty -- this gates a destructive flash and must fail closed",
+    "bootloaderOtaQuirks.json carries softDeviceVariants -- they are derived from softDevice in src/lib/resource.ts",
   );
 }
-for (const v of quirks.softDeviceVariants ?? []) {
-  if (v.hwModelSlug && !slugs.has(v.hwModelSlug)) {
-    fail(
-      `bootloaderOtaQuirks: softDeviceVariant slug "${v.hwModelSlug}" is not a known device`,
-    );
-  }
-  for (const t of v.platformioTargets ?? []) {
-    if (!targets.has(t)) {
-      fail(
-        `bootloaderOtaQuirks: platformioTarget "${t}" is not a known device`,
-      );
-    }
-  }
-}
-// The reverse direction: an nRF52840 build missing from its model's row resolves to no SoftDevice,
-// so clients refuse factory erase for it and nothing else notices.
-const variantTargets = new Map<number, Set<string>>();
-for (const v of quirks.softDeviceVariants ?? []) {
-  const set = variantTargets.get(v.hwModel) ?? new Set<string>();
-  for (const t of v.platformioTargets ?? []) set.add(t);
-  variantTargets.set(v.hwModel, set);
-}
+// softDeviceVariants is derived from the catalog, so the cross-check becomes: every nrf52840 row
+// states its SoftDevice, and no other architecture claims one.
 for (const d of deviceHardwareList) {
-  if (d.architecture !== "nrf52840") continue;
-  if (!variantTargets.get(d.hwModel)?.has(d.platformioTarget)) {
+  if (d.architecture === "nrf52840" && d.softDevice === undefined) {
     fail(
-      `bootloaderOtaQuirks: nrf52840 target "${d.platformioTarget}" (${d.hwModelSlug}) is in no softDeviceVariants ` +
-        "row -- add it, with the SoftDevice from meshtastic/firmware boards/<board>.json build.arduino.ldscript " +
-        "(nrf52840_s140_v6.ld = 6.1.1, _v7.ld = 7.3.0), or a row with no softDevice to refuse it deliberately",
+      `${d.hwModelSlug} (${d.platformioTarget}): nrf52840 row has no softDevice -- add the one from ` +
+        "meshtastic/firmware boards/<board>.json build.arduino.ldscript (nrf52840_s140_v6.ld = 6.1.1, " +
+        "_v7.ld = 7.3.0), or null to refuse factory erase deliberately",
     );
   }
+  if (d.architecture !== "nrf52840" && d.softDevice !== undefined) {
+    fail(
+      `${d.hwModelSlug} (${d.platformioTarget}): softDevice on a ${d.architecture} row`,
+    );
+  }
+}
+if (softDeviceVariantsOf(deviceHardwareList).length === 0) {
+  fail(
+    "derived softDeviceVariants is empty -- this gates a destructive flash and must fail closed",
+  );
 }
 for (const d of quirks.devices ?? []) {
   if (d.hwModelSlug && !slugs.has(d.hwModelSlug)) {
@@ -169,6 +156,20 @@ for (const [boardId, entry] of Object.entries(uf2.otafixByBoardId ?? {})) {
         `maintenanceUf2: otafixByBoardId["${boardId}"] targetOverride "${t}" is not a known device`,
       );
     }
+  }
+}
+// A BLE OTAFIX image is built for one SoftDevice, so it must match the catalog row it is offered to.
+const softDeviceOf = new Map(
+  deviceHardwareList.map((d) => [d.platformioTarget, d.softDevice]),
+);
+for (const [t, entry] of Object.entries(uf2.otafixBleDfuByTarget ?? {})) {
+  const sd = (entry as { softDevice?: string }).softDevice;
+  if (!softDeviceOf.has(t)) {
+    fail(`maintenanceUf2: otafixBleDfuByTarget "${t}" is not a known device`);
+  } else if (sd !== softDeviceOf.get(t)) {
+    fail(
+      `maintenanceUf2: otafixBleDfuByTarget["${t}"] is for SoftDevice ${sd}, but the catalog says ${softDeviceOf.get(t)}`,
+    );
   }
 }
 
@@ -314,5 +315,5 @@ if (problems.length > 0) {
 }
 console.log(
   `validate: OK (${deviceHardwareList.length} devices, ${links.Routes.length} links, ` +
-    `${quirks.softDeviceVariants.length} softDevice variants, ${eraseEntries.length} erase images)`,
+    `${softDeviceVariantsOf(deviceHardwareList).length} softDevice variants, ${eraseEntries.length} erase images)`,
 );
