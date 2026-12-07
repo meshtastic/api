@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { type DeviceHardware, deviceHardwareList } from "./resource.js";
 
 // nRF52 bootloader/OTA quirk catalog. Source of truth was Meshtastic-Android's bundled
 // androidApp/src/main/assets/device_bootloader_ota_quirks.json (moved here 2026-08-20, per
@@ -42,15 +43,46 @@ export interface BootloaderOtaQuirksResponse {
   softDeviceVariants: SoftDeviceVariantEntry[];
 }
 
+/**
+ * One row per nrf52840 (hwModel, softDevice), built from the catalog's `softDevice` so the two
+ * resources cannot disagree. A null softDevice yields a row without one: a deliberate refusal.
+ * Sorted by hwModel; targets keep catalog order.
+ */
+export const softDeviceVariantsOf = (
+  hardware: readonly DeviceHardware[],
+): SoftDeviceVariantEntry[] => {
+  const rows = new Map<string, SoftDeviceVariantEntry>();
+  for (const d of hardware) {
+    if (d.architecture !== "nrf52840") continue;
+    const key = `${d.hwModel}|${d.softDevice ?? ""}`;
+    const row = rows.get(key);
+    if (row) {
+      row.platformioTargets.push(d.platformioTarget);
+    } else {
+      rows.set(key, {
+        hwModel: d.hwModel,
+        hwModelSlug: d.hwModelSlug,
+        platformioTargets: [d.platformioTarget],
+        ...(d.softDevice ? { softDevice: d.softDevice } : {}),
+      });
+    }
+  }
+  return [...rows.values()].sort((a, b) => a.hwModel - b.hwModel);
+};
+
 // Parse once per process — the file only changes via a committed edit + redeploy, same as
 // eventFirmware and deviceLinks.
 let cached: BootloaderOtaQuirksResponse | null = null;
 
 export const getBootloaderOtaQuirks = (): BootloaderOtaQuirksResponse => {
   if (!cached) {
-    cached = JSON.parse(
-      readFileSync(DATA_PATH, "utf8"),
-    ) as BootloaderOtaQuirksResponse;
+    const { devices } = JSON.parse(readFileSync(DATA_PATH, "utf8")) as {
+      devices: BootloaderOtaQuirk[];
+    };
+    cached = {
+      devices,
+      softDeviceVariants: softDeviceVariantsOf(deviceHardwareList),
+    };
   }
   return cached;
 };
