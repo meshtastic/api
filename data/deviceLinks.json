@@ -1664,6 +1664,22 @@
       "Targets": [
         "heltec-mesh-pocket-v2"
       ]
+    },
+    {
+      "ShortCode": "t-echo-card",
+      "Description": "T-Echo-Card",
+      "Type": "Vendor",
+      "Targets": [
+        "t-echo-card"
+      ]
+    },
+    {
+      "ShortCode": "t-impulse-plus",
+      "Description": "T-Impulse Plus",
+      "Type": "Vendor",
+      "Targets": [
+        "t-impulse-plus"
+      ]
     }
   ],
   "Marketplaces": {
