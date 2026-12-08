@@ -74,7 +74,7 @@ const UF2_FILE_RE = /^[a-z0-9_-]+\.uf2$/;
 // OTAFIX bootloader images keep their release asset names, dots and all.
 const OTAFIX_ROUTE_RE = /^\/resource\/maintenanceUf2\/otafix\/([^/]+)$/i;
 const OTAFIX_FILE_RE =
-  /^update-[a-z0-9_.]+_bootloader-\d+\.\d+\.\d+_nosd\.uf2$/;
+  /^update-[a-z0-9_.]+_bootloader-[A-Za-z0-9._-]+_nosd\.uf2$/;
 // EXACTLY four segments. A prefix match would make /updater/foo -- which 404s today -- start
 // serving a minisign-signed update manifest, which is the opposite of freezing it.
 const UPDATER_RE = /^\/updater\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/;

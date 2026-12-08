@@ -160,6 +160,7 @@ jobs:
       # Deleting first would pull keys out from under the still-live previous Worker version.
       # github/* is excluded: those objects are written by sync-firmware-list.yml and are not
       # present in dist-static/, so --delete would remove them on every run.
+      # The OTAFIX images are excluded so an earlier tag's stay served to clients holding its manifest.
       - name: Prune orphaned objects
         env:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
@@ -168,7 +169,8 @@ jobs:
           aws s3 sync dist-static/ "s3://$R2_BUCKET/v1/" \
             --endpoint-url "$R2_ENDPOINT" \
             --delete --size-only --no-progress \
-            --exclude 'github/*' --exclude '_meta.json' --exclude 'manifest.json'
+            --exclude 'github/*' --exclude '_meta.json' --exclude 'manifest.json' \
+            --exclude 'resource/maintenanceUf2/otafix/*'
 
       - name: Report failure
         if: failure()

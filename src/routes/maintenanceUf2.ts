@@ -14,7 +14,7 @@ const OTAFIX_DIR = new URL(
   import.meta.url,
 );
 const OTAFIX_FILE_RE =
-  /^(update-[a-z0-9_.]+_bootloader-\d+\.\d+\.\d+_nosd\.uf2)$/;
+  /^(update-[a-z0-9_.]+_bootloader-[A-Za-z0-9._-]+_nosd\.uf2)$/;
 
 // Cache each asset buffer by path on first request — files only change on redeploy.
 const assetCache = new Map<string, Buffer>();

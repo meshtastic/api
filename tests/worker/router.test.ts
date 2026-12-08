@@ -93,12 +93,15 @@ describe("OTAFIX bootloader images", () => {
   const otafix = (file: string) => `/resource/maintenanceUf2/otafix/${file}`;
 
   // Browsers cannot fetch GitHub release assets (no CORS), so this route is the only source a web
-  // client has, and the release names carry dots the erase-asset regex rejects.
-  it("serves a dotted release asset name from R2 to any origin", async () => {
-    const res = await call(
-      otafix("update-meshtastic_6.1.1_bootloader-2.6.2_nosd.uf2"),
-      { headers: { origin: "https://flasher.meshtastic.org" } },
-    );
+  // client has. Release names carry dots the erase-asset regex rejects, and the sync takes any
+  // tag, including the older 0.9.2-OTAFIX2.3-BP1.5 form.
+  it.each([
+    "update-meshtastic_6.1.1_bootloader-2.6.2_nosd.uf2",
+    "update-wiscore_rak4631_board_bootloader-0.9.2-OTAFIX2.3-BP1.5_nosd.uf2",
+  ])("serves %s from R2 to any origin", async (file) => {
+    const res = await call(otafix(file), {
+      headers: { origin: "https://flasher.meshtastic.org" },
+    });
     expect(res.status).toBe(200);
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     expect(new Uint8Array(await res.arrayBuffer())).toEqual(
