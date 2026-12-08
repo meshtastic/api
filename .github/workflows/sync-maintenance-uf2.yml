@@ -59,4 +59,7 @@ jobs:
           title: "chore: sync maintenance UF2 manifest for ${{ inputs.otafix_release_tag }}"
           body: ${{ steps.summary.outputs.body }}
           branch: sync-maintenance-uf2
-          add-paths: data/maintenanceUf2.json
+          add-paths: |
+            data/maintenanceUf2.json
+            static/maintenanceUf2/otafix
+            tests/golden/binaries.sha256

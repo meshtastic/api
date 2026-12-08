@@ -71,6 +71,10 @@ const ICON_ROUTE_RE = /^\/resource\/eventFirmware\/([^/]+)$/i;
 const ICON_FILE_RE = /^[a-z0-9-]+\.png$/;
 const UF2_ROUTE_RE = /^\/resource\/maintenanceUf2\/asset\/([^/]+)$/i;
 const UF2_FILE_RE = /^[a-z0-9_-]+\.uf2$/;
+// OTAFIX bootloader images keep their release asset names, dots and all.
+const OTAFIX_ROUTE_RE = /^\/resource\/maintenanceUf2\/otafix\/([^/]+)$/i;
+const OTAFIX_FILE_RE =
+  /^update-[a-z0-9_.]+_bootloader-\d+\.\d+\.\d+_nosd\.uf2$/;
 // EXACTLY four segments. A prefix match would make /updater/foo -- which 404s today -- start
 // serving a minisign-signed update manifest, which is the opposite of freezing it.
 const UPDATER_RE = /^\/updater\/[^/]+\/[^/]+\/[^/]+\/[^/]+$/;
@@ -192,6 +196,21 @@ async function route(
       env,
       ctx,
       `v1/resource/maintenanceUf2/asset/${file}`,
+      "flashCriticalBinary",
+      lower,
+      true,
+    );
+  }
+
+  const otafixMatch = OTAFIX_ROUTE_RE.exec(path);
+  if (otafixMatch) {
+    const file = otafixMatch[1] ?? "";
+    if (!OTAFIX_FILE_RE.test(file)) return notFoundHandler();
+    return serveR2(
+      request,
+      env,
+      ctx,
+      `v1/resource/maintenanceUf2/otafix/${file}`,
       "flashCriticalBinary",
       lower,
       true,

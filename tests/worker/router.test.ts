@@ -89,6 +89,24 @@ describe("path matching reproduces regexparam", () => {
   });
 });
 
+describe("OTAFIX bootloader images", () => {
+  const otafix = (file: string) => `/resource/maintenanceUf2/otafix/${file}`;
+
+  // Browsers cannot fetch GitHub release assets (no CORS), so this route is the only source a web
+  // client has, and the release names carry dots the erase-asset regex rejects.
+  it("serves a dotted release asset name from R2 to any origin", async () => {
+    const res = await call(
+      otafix("update-meshtastic_6.1.1_bootloader-2.6.2_nosd.uf2"),
+      { headers: { origin: "https://flasher.meshtastic.org" } },
+    );
+    expect(res.status).toBe(200);
+    expect(res.headers.get("access-control-allow-origin")).toBe("*");
+    expect(new Uint8Array(await res.arrayBuffer())).toEqual(
+      new Uint8Array([0x55, 0x46, 0x32, 0x0a, 7, 7, 7, 7]),
+    );
+  });
+});
+
 describe("health stubs differ, exactly as they do today", () => {
   it("/ is text/plain", async () => {
     const res = await call("/");
@@ -238,10 +256,14 @@ describe("edge cache policy", () => {
     const manifest = await cc("/resource/maintenanceUf2");
     const asset = await cc("/resource/maintenanceUf2/asset/nrf_erase2.uf2");
     const quirks = await cc("/resource/bootloaderOtaQuirks");
+    const bootloader = await cc(
+      "/resource/maintenanceUf2/otafix/update-meshtastic_6.1.1_bootloader-2.6.2_nosd.uf2",
+    );
     expect(manifest).toContain(`s-maxage=${FLASH_TTL}`);
     expect(asset).toContain(`s-maxage=${FLASH_TTL}`);
     expect(quirks).toContain(`s-maxage=${FLASH_TTL}`);
     expect(asset).toBe(manifest);
+    expect(bootloader).toBe(manifest);
   });
 
   it("no flash-critical route serves stale without revalidating", async () => {

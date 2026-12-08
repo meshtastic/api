@@ -19,6 +19,7 @@
     "*.ts",
     "../src/lib/resource.ts",
     "../src/lib/deviceLinks.ts",
-    "../src/lib/bootloaderOtaQuirks.ts"
+    "../src/lib/bootloaderOtaQuirks.ts",
+    "../src/lib/maintenanceUf2.ts"
   ]
 }
