@@ -13,3 +13,8 @@ releases. Digests are pinned in `../../data/maintenanceUf2.json` and re-verified
 generated there by `tools/make_factory_erase_uf2.py` and shipped as the `meshtastic_factory_erase.uf2`
 asset of release [`0.9.2-OTAFIX2.4`](https://github.com/meshtastic/nRF52_Bootloader/releases/tag/0.9.2-OTAFIX2.4)
 (same bytes, same digest). Same digest pinning and re-verification as above.
+
+`otafix/update-*_nosd.uf2` are the bootloader update assets of the
+[meshtastic/nRF52_Bootloader](https://github.com/meshtastic/nRF52_Bootloader) (MIT) release named by
+`otafixReleaseTag` in `../../data/maintenanceUf2.json`, copied by `scripts/sync-maintenance-uf2.ts`
+because GitHub release downloads cannot be fetched cross-origin. Same digest pinning as above.

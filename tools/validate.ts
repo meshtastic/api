@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { softDeviceVariantsOf } from "../src/lib/bootloaderOtaQuirks.js";
 import { deviceHardwareList } from "../src/lib/resource.js";
 import { sha256 } from "./canonical.js";
-import { collectEraseImages } from "./eraseImages.js";
+import { collectEraseImages, collectOtafixImages } from "./eraseImages.js";
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
@@ -132,6 +132,22 @@ for (const e of eraseEntries) {
   if (!existsSync(path)) {
     fail(
       `maintenanceUf2 names ${e.fileName}, which is not in static/maintenanceUf2/`,
+    );
+    continue;
+  }
+  const actual = sha256(readFileSync(path));
+  if (actual !== e.sha256) {
+    fail(
+      `maintenanceUf2: ${e.fileName} sha256 mismatch\n  manifest ${e.sha256}\n  on disk  ${actual}`,
+    );
+  }
+}
+// Every bootloader image a client can resolve from a Board-ID is served by this API, byte for byte.
+for (const e of collectOtafixImages(uf2)) {
+  const path = `static/maintenanceUf2/otafix/${e.fileName}`;
+  if (!existsSync(path)) {
+    fail(
+      `maintenanceUf2 names ${e.fileName}, which is not in static/maintenanceUf2/otafix/`,
     );
     continue;
   }

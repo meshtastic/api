@@ -12,7 +12,7 @@ import { createHash } from "node:crypto";
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 import { sha256 } from "./canonical.js";
-import { collectEraseImages } from "./eraseImages.js";
+import { collectEraseImages, collectOtafixImages } from "./eraseImages.js";
 
 export interface Entry {
   /** R2 object key. */
@@ -49,6 +49,15 @@ const ICONS = [
 const UF2S = collectEraseImages(readJson("data/maintenanceUf2.json").erase).map(
   (e) => e.fileName,
 );
+// The OTAFIX bootloader images at the manifest's tag, once each: GitHub release downloads carry
+// no CORS headers, so this is the only place a browser can fetch them from.
+const OTAFIX_UF2S = [
+  ...new Set(
+    collectOtafixImages(readJson("data/maintenanceUf2.json")).map(
+      (e) => e.fileName,
+    ),
+  ),
+];
 
 const entries: Entry[] = [];
 
@@ -81,6 +90,13 @@ for (const uf2 of UF2S) {
   emit(
     `v1/resource/maintenanceUf2/asset/${uf2}`,
     `static/maintenanceUf2/${uf2}`,
+    "application/octet-stream",
+  );
+}
+for (const uf2 of OTAFIX_UF2S) {
+  emit(
+    `v1/resource/maintenanceUf2/otafix/${uf2}`,
+    `static/maintenanceUf2/otafix/${uf2}`,
     "application/octet-stream",
   );
 }

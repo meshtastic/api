@@ -1,8 +1,19 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { collectOtafixImages } from "../tools/eraseImages.js";
 
 // Run by .github/workflows/sync-maintenance-uf2.yml, manually dispatched by whoever cuts a new
 // nRF52 bootloader release — never scheduled, and never auto-merged. Unlike deviceLinks.json (a pure
@@ -14,6 +25,12 @@ import { join } from "node:path";
 
 const REPO = "meshtastic/nRF52_Bootloader";
 const DATA_PATH = new URL("../data/maintenanceUf2.json", import.meta.url);
+const OTAFIX_DIR = fileURLToPath(
+  new URL("../static/maintenanceUf2/otafix/", import.meta.url),
+);
+const PIN_BINARIES = fileURLToPath(
+  new URL("../tools/pin-binaries.sh", import.meta.url),
+);
 const ASSET_FILE_RE = /^update-(.+)_bootloader-(.+)_nosd\.uf2$/;
 
 interface Manifest {
@@ -158,6 +175,23 @@ manifest.otafixBase = `https://github.com/${REPO}/releases/download/${tag}`;
 
 writeFileSync(DATA_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
 
+// Vendor the bootloader images the manifest now names: GitHub release downloads carry no CORS
+// headers, so the web flasher fetches them from this API. Earlier tags' files leave the repo; R2
+// keeps their published copies, since deploy never deletes.
+const missingAssets: string[] = [];
+rmSync(OTAFIX_DIR, { recursive: true, force: true });
+mkdirSync(OTAFIX_DIR, { recursive: true });
+for (const { fileName } of collectOtafixImages(manifest)) {
+  const source = join(workdir, fileName);
+  if (!existsSync(source)) {
+    missingAssets.push(fileName);
+    continue;
+  }
+  copyFileSync(source, join(OTAFIX_DIR, fileName));
+}
+// Adding and retiring these files is the deliberate change pin-binaries.sh exists for.
+execFileSync("bash", [PIN_BINARIES], { stdio: "inherit" });
+
 const summaryLines = [
   `## OTAFIX sync: ${tag}`,
   "",
@@ -166,6 +200,14 @@ const summaryLines = [
     : "No digest changes for already-mapped boards.",
   "",
 ];
+if (missingAssets.length > 0) {
+  summaryLines.push(
+    `**${missingAssets.length} image(s) the manifest names are missing from the release:**`,
+    "",
+    ...missingAssets.map((a) => `- ${a}`),
+    "",
+  );
+}
 if (unmappedAssets.length > 0) {
   summaryLines.push(
     `**${unmappedAssets.length} release asset(s) have no Board-ID mapping and were NOT added:**`,

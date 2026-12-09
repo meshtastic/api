@@ -10,6 +10,14 @@ export const seed = async (): Promise<void> => {
     "v1/resource/maintenanceUf2/asset/nrf_erase2.uf2",
     new Uint8Array([0x55, 0x46, 0x32, 0x0a, 9, 9, 9, 9]),
   );
+  await env.DATA.put(
+    "v1/resource/maintenanceUf2/otafix/update-meshtastic_6.1.1_bootloader-2.6.2_nosd.uf2",
+    new Uint8Array([0x55, 0x46, 0x32, 0x0a, 7, 7, 7, 7]),
+  );
+  await env.DATA.put(
+    "v1/resource/maintenanceUf2/otafix/update-wiscore_rak4631_board_bootloader-0.9.2-OTAFIX2.3-BP1.5_nosd.uf2",
+    new Uint8Array([0x55, 0x46, 0x32, 0x0a, 7, 7, 7, 7]),
+  );
   await env.DATA.put("v1/favicon.ico", new Uint8Array([0, 0, 1, 0]));
   await env.DATA.put(
     "v1/_meta.json",

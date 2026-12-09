@@ -1,3 +1,5 @@
+import { otafixAssetFileName } from "../src/lib/maintenanceUf2.js";
+
 /**
  * The erase images named by data/maintenanceUf2.json, resolved from the manifest itself.
  *
@@ -39,5 +41,35 @@ export const collectEraseImages = (erase: unknown): EraseImage[] => {
     for (const child of Object.values(rec)) walk(child);
   };
   walk(erase);
+  return out.sort((a, b) => (a.fileName < b.fileName ? -1 : 1));
+};
+
+interface OtafixRow {
+  otafixBoardSlug: string;
+  sha256: string;
+  targetOverrides?: Record<string, { otafixBoardSlug: string; sha256: string }>;
+}
+
+/**
+ * Every OTAFIX bootloader image the manifest names at its current tag: each otafixByBoardId row
+ * and each of its targetOverrides. Not deduplicated -- several Board-IDs share a slug -- so
+ * validate.ts checks every row's digest against the one file; build-static emits each file once.
+ */
+export const collectOtafixImages = (manifest: {
+  otafixReleaseTag: string;
+  otafixByBoardId?: Record<string, OtafixRow>;
+}): EraseImage[] => {
+  const out: EraseImage[] = [];
+  for (const row of Object.values(manifest.otafixByBoardId ?? {})) {
+    for (const e of [row, ...Object.values(row.targetOverrides ?? {})]) {
+      out.push({
+        fileName: otafixAssetFileName(
+          e.otafixBoardSlug,
+          manifest.otafixReleaseTag,
+        ),
+        sha256: e.sha256,
+      });
+    }
+  }
   return out.sort((a, b) => (a.fileName < b.fileName ? -1 : 1));
 };
