@@ -1680,6 +1680,14 @@
       "Targets": [
         "t-impulse-plus"
       ]
+    },
+    {
+      "ShortCode": "thinknode_m8",
+      "Description": "ThinkNode M8",
+      "Type": "Vendor",
+      "Targets": [
+        "thinknode_m8"
+      ]
     }
   ],
   "Marketplaces": {
