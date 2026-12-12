@@ -56,6 +56,7 @@ interface Manifest {
       otafixBoardSlug: string;
       softDevice: string;
       bleModel: string;
+      stockBleModels?: string[];
       sha256: string;
     }
   >;

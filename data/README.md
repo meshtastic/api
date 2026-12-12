@@ -70,6 +70,13 @@ bootloader reporting that row's Board-ID but have their own bootloader build (a 
 L1 Pro 1W reports `TRACKER L1`). It is nested under the Board-ID so a target alone never selects an
 image; the override's slug must be an asset some other row already maps, with the same digest.
 
+An `otafixBleDfuByTarget` row's optional `stockBleModels` lists the Device Information models of
+the stock bootloader a board ships with when that is another board's build: a WisMesh Tag ships
+with the RAK4631's (`WisBlock RAK4631`), a SenseCAP Solar Node P1 with Seeed's XIAO
+(`XIAO nRF52840`). Clients let the package replace a bootloader reporting one of these, on the same
+SoftDevice; after the write only `bleModel` passes. A model goes in only once it has been read off
+a stock board.
+
 Each image's `sha256` is checked against the downloaded bytes before any write. That guards against
 a corrupted download — a different concern from trusting this endpoint's content in the first
 place.
