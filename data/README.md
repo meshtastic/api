@@ -77,6 +77,10 @@ with the RAK4631's (`WisBlock RAK4631`), a SenseCAP Solar Node P1 with Seeed's X
 SoftDevice; after the write only `bleModel` passes. A model goes in only once it has been read off
 a stock board.
 
+Adding a device does not require it. Without the field, a client refuses the Bluetooth upgrade on a
+bootloader reporting another model, before anything is written, and the USB upgrade still works;
+the row is added when someone hits that refusal on real hardware.
+
 Each image's `sha256` is checked against the downloaded bytes before any write. That guards against
 a corrupted download — a different concern from trusting this endpoint's content in the first
 place.
