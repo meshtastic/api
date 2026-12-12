@@ -79,6 +79,10 @@ export interface OtafixBleDfuEntry {
   otafixBoardSlug: string;
   softDevice: string; // the S140 version the package carries, e.g. "6.1.1"
   bleModel: string; // the bootloader's BLEDIS_MODEL, read back from DIS 0x2A24 in DFU mode
+  // DIS models of the stock bootloader this board ships with when that is another board's build
+  // (a WisMesh Tag ships with the RAK4631's). The package may replace a bootloader reporting one of
+  // these; after the write only bleModel passes.
+  stockBleModels?: string[];
   sha256: string;
 }
 

@@ -52,6 +52,7 @@ const manifest = JSON.parse(readFileSync(DATA_PATH, "utf8")) as {
       otafixBoardSlug: string;
       softDevice: string;
       bleModel: string;
+      stockBleModels?: unknown;
       sha256: string;
     }
   >;
@@ -291,6 +292,25 @@ for (const [target, entry] of Object.entries(
     );
   }
   if (!entry.bleModel?.trim()) fail(`${where}: blank bleModel`);
+  const stock = entry.stockBleModels;
+  if (stock !== undefined) {
+    if (
+      !Array.isArray(stock) ||
+      stock.length === 0 ||
+      !stock.every((m) => typeof m === "string" && m.trim() === m && m !== "")
+    ) {
+      fail(
+        `${where}: stockBleModels must be a non-empty array of trimmed, non-blank strings`,
+      );
+    } else if (
+      stock.includes(entry.bleModel) ||
+      new Set(stock).size !== stock.length
+    ) {
+      fail(
+        `${where}: stockBleModels must not repeat a model or include bleModel`,
+      );
+    }
+  }
   checkSha256(entry.sha256, where);
 }
 
