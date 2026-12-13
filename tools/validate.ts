@@ -12,6 +12,7 @@ import { softDeviceVariantsOf } from "../src/lib/bootloaderOtaQuirks.js";
 import { deviceHardwareList } from "../src/lib/resource.js";
 import { sha256 } from "./canonical.js";
 import { collectEraseImages, collectOtafixImages } from "./eraseImages.js";
+import { isValidSegment, rootTextProblem } from "./mqttRootText.js";
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
@@ -220,7 +221,9 @@ for (const ed of events.editions ?? []) {
 /* ---------------------------------------------------------------- mqttRoots */
 
 // Clients save a root straight into the radio, so an entry must pass the firmware's own root rules:
-// 31 bytes, printable ASCII, no wildcards, no empty segment, not ending in the /2 version level.
+// 31 bytes, no whitespace, control or invisible characters, no wildcards, no empty segment, not
+// ending in the /2 version level. Letters in any script are fine: the firmware stores the root as
+// UTF-8, and communities write theirs in their own letters (msh/EU_868/NO/Østlandet).
 const ISO_SUBDIVISION = /^[A-Z]{2}-[A-Z0-9]{1,3}$/;
 const roots = readJson("data/mqttRoots.json");
 const seenRoots = new Set<string>();
@@ -231,7 +234,8 @@ for (const e of roots.entries ?? []) {
     continue;
   }
   if (Buffer.byteLength(e.root) > 31) fail(`${where}: longer than 31 bytes`);
-  if (!/^[\x21-\x7e]+$/.test(e.root)) fail(`${where}: not printable ASCII`);
+  const textProblem = rootTextProblem(e.root);
+  if (textProblem) fail(`${where}: ${textProblem}`);
   if (/[+#]/.test(e.root)) fail(`${where}: contains a wildcard`);
   if (e.root.endsWith("/") || e.root.includes("//"))
     fail(`${where}: empty segment`);
@@ -286,7 +290,7 @@ for (const [country, names] of Object.entries<Record<string, string>>(
       fail(
         `mqttRoots subdivisionSegments ${country}: "${name}" must be lowercase`,
       );
-    if (!/^[A-Za-z0-9_-]+$/.test(segment))
+    if (!isValidSegment(segment))
       fail(
         `mqttRoots subdivisionSegments ${country}: bad segment "${segment}"`,
       );
