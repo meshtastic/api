@@ -33,12 +33,16 @@ describe("rootTextProblem", () => {
 });
 
 describe("isValidSegment", () => {
-  it.each([["ca"], ["Østlandet"], ["दिल्ली"], ["กรุงเทพ"], ["new_york-2"]])(
-    "accepts %s",
-    (segment) => {
-      expect(isValidSegment(segment)).toBe(true);
-    },
-  );
+  it.each([
+    ["ca"],
+    ["Østlandet"],
+    ["दिल्ली"],
+    ["กรุงเทพ"],
+    ["new_york-2"],
+    ["_ca"],
+  ])("accepts %s", (segment) => {
+    expect(isValidSegment(segment)).toBe(true);
+  });
 
   it.each([
     ["empty", ""],

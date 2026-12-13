@@ -5,7 +5,7 @@ const HIDDEN =
   /[\s\p{Cc}\p{Cf}\p{Cs}\p{Co}\p{Cn}\p{Default_Ignorable_Code_Point}\u2800]/u;
 
 // Combining marks are part of many scripts' letters (दिल्ली, กรุงเทพ), but never a segment's start.
-const SEGMENT = /^[\p{L}\p{N}][\p{L}\p{M}\p{N}_-]*$/u;
+const SEGMENT = /^[\p{L}\p{N}_-][\p{L}\p{M}\p{N}_-]*$/u;
 
 const isNfc = (s: string) => s === s.normalize("NFC");
 
