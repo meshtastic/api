@@ -12,6 +12,7 @@ import { softDeviceVariantsOf } from "../src/lib/bootloaderOtaQuirks.js";
 import { deviceHardwareList } from "../src/lib/resource.js";
 import { sha256 } from "./canonical.js";
 import { collectEraseImages, collectOtafixImages } from "./eraseImages.js";
+import { isValidSegment, rootTextProblem } from "./mqttRootText.js";
 
 const readJson = (p: string) => JSON.parse(readFileSync(p, "utf8"));
 
@@ -233,8 +234,8 @@ for (const e of roots.entries ?? []) {
     continue;
   }
   if (Buffer.byteLength(e.root) > 31) fail(`${where}: longer than 31 bytes`);
-  if (/[\s\p{Cc}\p{Cf}]/u.test(e.root))
-    fail(`${where}: contains whitespace, a control or an invisible character`);
+  const textProblem = rootTextProblem(e.root);
+  if (textProblem) fail(`${where}: ${textProblem}`);
   if (/[+#]/.test(e.root)) fail(`${where}: contains a wildcard`);
   if (e.root.endsWith("/") || e.root.includes("//"))
     fail(`${where}: empty segment`);
@@ -289,7 +290,7 @@ for (const [country, names] of Object.entries<Record<string, string>>(
       fail(
         `mqttRoots subdivisionSegments ${country}: "${name}" must be lowercase`,
       );
-    if (!/^[\p{L}\p{N}_-]+$/u.test(segment))
+    if (!isValidSegment(segment))
       fail(
         `mqttRoots subdivisionSegments ${country}: bad segment "${segment}"`,
       );
