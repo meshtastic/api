@@ -1523,7 +1523,7 @@ export const deviceHardwareList: DeviceHardware[] = [
     platformioTarget: "heltec-mesh-pocket-v2",
     architecture: "nrf52840",
     softDevice: "6.1.1",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "Heltec MeshPocket V2",
     tags: ["Heltec"],
