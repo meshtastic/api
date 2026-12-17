@@ -1554,4 +1554,12 @@ export const deviceHardwareList: DeviceHardware[] = [
     tags: ["LilyGo"],
     requiresDfu: true,
   },
+  {
+    hwModel: 254,
+    hwModelSlug: "VIRTUAL_NODE",
+    platformioTarget: "virtual-node",
+    architecture: "virtual",
+    activelySupported: false,
+    displayName: "Virtual Node",
+  },
 ];
