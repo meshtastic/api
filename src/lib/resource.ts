@@ -1300,10 +1300,11 @@ export const deviceHardwareList: DeviceHardware[] = [
     platformioTarget: "t-echo-card",
     architecture: "nrf52840",
     softDevice: "6.1.1",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "LilyGo T-Echo-Card",
     tags: ["LilyGo"],
+    images: ["t-echo-card.svg"],
   },
   {
     hwModel: 114,
