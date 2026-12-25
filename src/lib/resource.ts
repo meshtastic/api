@@ -1302,9 +1302,10 @@ export const deviceHardwareList: DeviceHardware[] = [
     softDevice: "6.1.1",
     activelySupported: true,
     supportLevel: 1,
-    displayName: "LilyGo T-Echo-Card",
+    displayName: "LILYGO T-Echo Card",
     tags: ["LilyGo"],
     images: ["t-echo-card.svg"],
+    requiresDfu: true,
   },
   {
     hwModel: 114,
