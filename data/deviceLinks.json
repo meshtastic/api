@@ -1696,6 +1696,14 @@
       "Targets": [
         "seeed_wio_tracker_L1_Pro_1W"
       ]
+    },
+    {
+      "ShortCode": "nodara",
+      "Description": "Radioddity Nodara",
+      "Type": "Vendor",
+      "Targets": [
+        "nodara"
+      ]
     }
   ],
   "Marketplaces": {
