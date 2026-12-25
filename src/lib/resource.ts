@@ -1339,7 +1339,7 @@ export const deviceHardwareList: DeviceHardware[] = [
     hwModelSlug: "MESHNOLOGY_W10",
     platformioTarget: "meshnology_w10",
     architecture: "esp32-s3",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "Meshnology W10",
     tags: ["Meshnology"],
