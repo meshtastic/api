@@ -1570,4 +1570,15 @@ export const deviceHardwareList: DeviceHardware[] = [
     requiresDfu: true,
     partitionScheme: "16MB",
   },
+  {
+    hwModel: 149,
+    hwModelSlug: "MAKERFABS_NOMAD_TERMINAL",
+    platformioTarget: "makerfabs-nomad-terminal",
+    architecture: "esp32-s3",
+    activelySupported: false,
+    supportLevel: 1,
+    displayName: "MakerFabs Nomad Terminal",
+    tags: ["MakerFabs"],
+    images: ["makerfabs-nomad-terminal.svg"],
+  },
 ];
