@@ -1554,4 +1554,15 @@ export const deviceHardwareList: DeviceHardware[] = [
     tags: ["LilyGo"],
     requiresDfu: true,
   },
+  {
+    hwModel: 154,
+    hwModelSlug: "M5STACK_SOLAR_NODE",
+    platformioTarget: "m5stack-solar-node",
+    architecture: "esp32-s3",
+    activelySupported: false,
+    supportLevel: 1,
+    displayName: "M5Stack SolarNode",
+    tags: ["M5Stack"],
+    images: ["m5stack-solar-node.svg"],
+  },
 ];
