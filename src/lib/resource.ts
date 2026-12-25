@@ -1557,13 +1557,14 @@ export const deviceHardwareList: DeviceHardware[] = [
   {
     hwModel: 154,
     hwModelSlug: "M5STACK_SOLAR_NODE",
-    platformioTarget: "m5stack-solar-node",
+    platformioTarget: "m5stack_solar_node",
     architecture: "esp32-s3",
     activelySupported: false,
     supportLevel: 1,
     displayName: "M5Stack SolarNode",
     tags: ["M5Stack"],
     images: ["m5stack-solar-node.svg"],
+    requiresDfu: true,
     partitionScheme: "16MB",
   },
 ];
