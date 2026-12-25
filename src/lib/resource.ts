@@ -1564,5 +1564,6 @@ export const deviceHardwareList: DeviceHardware[] = [
     displayName: "M5Stack SolarNode",
     tags: ["M5Stack"],
     images: ["m5stack-solar-node.svg"],
+    partitionScheme: "16MB",
   },
 ];
