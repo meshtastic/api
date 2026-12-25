@@ -1580,5 +1580,6 @@ export const deviceHardwareList: DeviceHardware[] = [
     displayName: "MakerFabs Nomad Terminal",
     tags: ["MakerFabs"],
     images: ["makerfabs-nomad-terminal.svg"],
+    partitionScheme: "16MB",
   },
 ];
