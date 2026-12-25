@@ -1549,11 +1549,12 @@ export const deviceHardwareList: DeviceHardware[] = [
     platformioTarget: "t-impulse-plus",
     architecture: "nrf52840",
     softDevice: "6.1.1",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "LilyGo T-Impulse Plus",
     tags: ["LilyGo"],
     requiresDfu: true,
+    images: ["t-impulse-plus.svg"],
   },
   {
     hwModel: 154,
