@@ -1704,6 +1704,14 @@
       "Targets": [
         "nodara"
       ]
+    },
+    {
+      "ShortCode": "meshnology_w10",
+      "Description": "W10",
+      "Type": "Vendor",
+      "Targets": [
+        "meshnology_w10"
+      ]
     }
   ],
   "Marketplaces": {
