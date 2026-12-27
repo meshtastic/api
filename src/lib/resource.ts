@@ -961,7 +961,7 @@ export const deviceHardwareList: DeviceHardware[] = [
     platformioTarget: "t-echo-lite",
     architecture: "nrf52840",
     softDevice: "6.1.1",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "LILYGO T-Echo Lite",
     tags: ["LilyGo"],
