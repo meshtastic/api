@@ -1712,6 +1712,54 @@
       "Targets": [
         "meshnology_w10"
       ]
+    },
+    {
+      "ShortCode": "t-echo-lite",
+      "Description": "T-Echo Lite",
+      "Type": "Vendor",
+      "Targets": [
+        "t-echo-lite"
+      ]
+    },
+    {
+      "ShortCode": "heltec-mesh-tower-v2",
+      "Description": "Heltec MeshTower V2",
+      "Type": "Vendor",
+      "Targets": [
+        "heltec-mesh-tower-v2"
+      ]
+    },
+    {
+      "ShortCode": "rak_wismesh_repeater_mini",
+      "Description": "RAK WisMesh Repeater Mini V2",
+      "Type": "Vendor",
+      "Targets": [
+        "rak_wismesh_repeater_mini"
+      ]
+    },
+    {
+      "ShortCode": "rokland-wismesh-repeater-mini-v2",
+      "Description": "WisMesh Repeater Mini V2 (Rokland)",
+      "Type": "Marketplace",
+      "Targets": [
+        "rak_wismesh_repeater_mini"
+      ]
+    },
+    {
+      "ShortCode": "rak_wismesh_repeater_mini_hp",
+      "Description": "RAK WisMesh Repeater Mini V2 HP",
+      "Type": "Vendor",
+      "Targets": [
+        "rak_wismesh_repeater_mini_hp"
+      ]
+    },
+    {
+      "ShortCode": "rokland-wismesh-repeater-mini-v2-hp",
+      "Description": "WisMesh Repeater Mini V2 HP (Rokland)",
+      "Type": "Marketplace",
+      "Targets": [
+        "rak_wismesh_repeater_mini_hp"
+      ]
     }
   ],
   "Marketplaces": {
