@@ -1500,11 +1500,12 @@ export const deviceHardwareList: DeviceHardware[] = [
     platformioTarget: "nodara",
     architecture: "nrf52840",
     softDevice: "6.1.1",
-    activelySupported: false,
+    activelySupported: true,
     supportLevel: 1,
     displayName: "Radioddity Nodara",
     tags: ["Radioddity"],
     requiresDfu: true,
+    images: ["nodara.svg"],
   },
   {
     hwModel: 105,
