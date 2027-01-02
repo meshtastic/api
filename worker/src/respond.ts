@@ -33,11 +33,12 @@ interface Spec {
 /**
  * Edge TTLs are chosen from HOW EACH THING CHANGES, not from a single flat number.
  *
- * The Workers Cache key includes the Worker version, so **every deploy cold-starts the cache**.
- * That splits the content in two:
+ * The Workers Cache key includes the Worker version, so a deploy normally cold-starts the cache.
+ * It is not a guarantee: the previous version can still answer while a deploy propagates, and its
+ * response can be stored and outlive the deploy (#181).
  *
- *   - Bundled documents change only via a deploy, which invalidates them automatically. They can
- *     safely sit at the edge for a day.
+ *   - Bundled documents change only via a deploy. Their edge TTL is the bound on how long a copy
+ *     stored during one can be served.
  *   - The GitHub JSON is written straight to R2 by a sync job with no deploy, so nothing
  *     invalidates it. Its edge TTL must not exceed its sync cadence, or the edge serves data older
  *     than the pipeline that produces it.
@@ -47,6 +48,7 @@ interface Spec {
  * edge's copy, so a 24h s-maxage means 24h-stale data no matter what max-age says.
  */
 const DAY = 86400;
+const BUNDLED_TTL = 900;
 /** The GitHub sync runs every 15 minutes; the edge must never hold these longer than that. */
 const SYNC_TTL = 900;
 
@@ -73,8 +75,8 @@ export const SPECS: Readonly<Record<Cls, Spec>> = Object.freeze({
   // and that is what every consumer has been parsing.
   bundledJson: {
     contentType: "application/json",
-    cacheControl: cc(300, DAY, true),
-    edgeTtl: DAY,
+    cacheControl: cc(300, BUNDLED_TTL, true),
+    edgeTtl: BUNDLED_TTL,
     cors: true,
   },
 

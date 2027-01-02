@@ -22,9 +22,9 @@
   //
   // cross_version_cache is set to false EXPLICITLY rather than relying on the default, which the
   // config schema does not state. With it off, the Worker version is part of the
-  // cache key, so every deploy cold-starts the cache -- and that is a feature here, not a cost:
-  // it is what makes a 24h edge TTL safe for the documents compiled into the bundle, since the
-  // only way they can change is a deploy. Turning it on would break that guarantee silently.
+  // cache key, so a deploy starts the cache cold. Turning it on would let every deploy serve the old
+  // documents until their edge TTL ran out. A copy stored while a deploy propagates can still outlive
+  // it (#181), so worker/src/respond.ts keeps that TTL short.
   "cache": { "enabled": true, "cross_version_cache": false },
 
   "observability": { "enabled": true },
