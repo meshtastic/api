@@ -182,7 +182,10 @@
       "otafixBoardSlug": "lilygo_techo",
       "softDevice": "6.1.1",
       "bleModel": "T-Echo v1.0",
-      "sha256": "d2ee1fca74d7e65b61befff6390fdbe524ad4addc4775c55ae980408dc93db90"
+      "sha256": "d2ee1fca74d7e65b61befff6390fdbe524ad4addc4775c55ae980408dc93db90",
+      "stockBleModels": [
+        "T-Echo v1"
+      ]
     },
     "heltec-mesh-node-t114": {
       "otafixBoardSlug": "heltec_t114",
@@ -200,7 +203,10 @@
       "otafixBoardSlug": "thinknode_m1",
       "softDevice": "6.1.1",
       "bleModel": "ThinkNodeM1",
-      "sha256": "e06b39905c07028cbe7ccc9f0389f52afad1de975ec08becc5a275262087877b"
+      "sha256": "e06b39905c07028cbe7ccc9f0389f52afad1de975ec08becc5a275262087877b",
+      "stockBleModels": [
+        "ELECROW PCA10056"
+      ]
     },
     "thinknode_m3": {
       "otafixBoardSlug": "thinknode_m3",
@@ -224,7 +230,10 @@
       "otafixBoardSlug": "wio_tracker_l1",
       "softDevice": "7.3.0",
       "bleModel": "Wio Tracker L1",
-      "sha256": "240b2780310e5c7847f9c3a87f71dead85b6b165dfbec260e3a0c64e6d9caa2e"
+      "sha256": "240b2780310e5c7847f9c3a87f71dead85b6b165dfbec260e3a0c64e6d9caa2e",
+      "stockBleModels": [
+        "TRACKER L1"
+      ]
     },
     "seeed_wio_tracker_L1_Pro_1W": {
       "otafixBoardSlug": "wio_tracker_l1_pro_1w",
