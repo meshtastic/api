@@ -240,10 +240,10 @@ describe("edge cache policy", () => {
   const cc = async (p: string) => (await call(p)).headers.get("cache-control");
 
   it.each([
-    ["/resource/deviceHardware", "s-maxage=86400"],
-    ["/resource/deviceLinks", "s-maxage=86400"],
-    ["/resource/eventFirmware", "s-maxage=86400"],
-    ["/resource/mqttRoots", "s-maxage=86400"],
+    ["/resource/deviceHardware", "s-maxage=900"],
+    ["/resource/deviceLinks", "s-maxage=900"],
+    ["/resource/eventFirmware", "s-maxage=900"],
+    ["/resource/mqttRoots", "s-maxage=900"],
     ["/github/firmware/list", "s-maxage=900"],
     ["/github/releases", "s-maxage=900"],
     ["/resource/eventFirmware/hamvention.png", "s-maxage=86400"],
